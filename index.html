@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scale 10X | Real Estate Business Leadership</title>
+  <meta
+    name="description"
+    content="If you're a builder or developer doing ₹1Cr+ revenue but struggling to scale, this is your opportunity to unlock the next level of growth."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow-gold" aria-hidden="true"></div>
+  <div class="bg-glow-sapphire" aria-hidden="true"></div>
+
+  <main class="page-wrapper">
+    <section class="hero-section" aria-labelledby="main-headline">
+      <div class="badge fade-up delay-1">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>EXCLUSIVE FOR BUILDERS &amp; DEVELOPERS</span>
+      </div>
+
+      <h1 id="main-headline" class="headline fade-up delay-2">
+        If You're a Builder or Developer Doing
+        <span class="gold-highlight">₹1Cr+ Revenue</span> but
+        <span class="gold-highlight">Struggling to Scale...</span>
+      </h1>
+
+      <p class="sub-headline fade-up delay-3">
+        Then This Is Your Opportunity to Unlock the Next Level of Growth!
+      </p>
+
+      <!-- Minimalist 10X Scaling Visual -->
+      <div class="growth-visual fade-up delay-4" aria-label="10X Revenue Scaling Trajectory">
+        <div class="growth-header">
+          <span class="growth-label">10X SCALING TRAJECTORY</span>
+          <span class="growth-pill">Builder → Business Leader</span>
+        </div>
+
+        <div class="growth-chart">
+          <svg class="growth-curve" viewBox="0 0 360 90" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.6" />
+                <stop offset="45%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#F3D36B" />
+              </linearGradient>
+              <linearGradient id="goldAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#D4AF37" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M 20 76 C 85 72, 130 56, 180 44 C 235 30, 285 18, 340 8 L 340 90 L 20 90 Z"
+              fill="url(#goldAreaGrad)"
+            />
+            <path
+              d="M 20 76 C 85 72, 130 56, 180 44 C 235 30, 285 18, 340 8"
+              fill="none"
+              stroke="url(#goldLineGrad)"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+            <circle cx="20" cy="76" r="4" fill="#94A3B8" />
+            <circle cx="128" cy="57" r="4.5" fill="#D4AF37" />
+            <circle cx="236" cy="29" r="5" fill="#E5C158" />
+            <circle cx="340" cy="8" r="6" fill="#F3D36B" />
+          </svg>
+
+          <div class="skyline-bars">
+            <div class="bar-item">
+              <div class="bar bar-1"></div>
+              <span class="bar-value">₹1Cr</span>
+            </div>
+            <div class="bar-item">
+              <div class="bar bar-2"></div>
+              <span class="bar-value">₹3Cr</span>
+            </div>
+            <div class="bar-item">
+              <div class="bar bar-3"></div>
+              <span class="bar-value">₹5Cr</span>
+            </div>
+            <div class="bar-item bar-peak">
+              <div class="bar bar-4"></div>
+              <span class="bar-value">₹10Cr+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section fade-up delay-5" aria-label="Lead capture form">
+      <div class="card">
+        <div class="card-header">
+          <h2>Claim Your Executive Access</h2>
+          <p>Enter your details below to get started immediately.</p>
+        </div>
+
+        <form id="leadForm" novalidate>
+          <!-- Hidden tracking fields -->
+          <input type="hidden" id="source" name="source" value="Direct" />
+          <input type="hidden" id="page_url" name="page_url" value="" />
+          <input type="hidden" id="timestamp" name="timestamp" value="" />
+
+          <div class="form-group">
+            <label for="name">Full Name <span class="required">*</span></label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="e.g., Rajesh Sharma"
+              autocomplete="name"
+              required
+            />
+            <span class="error-message" id="nameError" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="contact_no">Contact Number <span class="required">*</span></label>
+            <input
+              type="tel"
+              id="contact_no"
+              name="contact_no"
+              placeholder="e.g., 9876543210 or +91 98765 43210"
+              autocomplete="tel"
+              inputmode="tel"
+              required
+            />
+            <span class="error-message" id="contactError" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email ID <span class="required">*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="e.g., rajesh@company.com"
+              autocomplete="email"
+              required
+            />
+            <span class="error-message" id="emailError" role="alert"></span>
+          </div>
+
+          <button type="submit" id="submitBtn" class="cta-button">
+            <span class="btn-text">Claim Your Access</span>
+            <span class="btn-loader" aria-hidden="true"></span>
+          </button>
+
+          <div id="formError" class="form-error-banner" role="alert" hidden></div>
+
+          <p class="form-note">
+            Your information is 100% secure and will never be shared with third parties.
+          </p>
+        </form>
+
+        <div id="thankYouMessage" class="thank-you-state" hidden aria-live="polite">
+          <div class="success-icon" aria-hidden="true">✓</div>
+          <h3>You’re In!</h3>
+          <p>
+            Thank you for registering. Our team will reach out to you shortly with your
+            exclusive access details.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="currentYear"></span> Real Estate Business Leadership. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
