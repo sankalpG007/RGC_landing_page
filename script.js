@@ -26,12 +26,22 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwkfH57nSM8ZB
   }
 
   /**
-   * Normalize ?source= or ?utm_source= to clean labels:
-   * YouTube, Instagram, LinkedIn, Facebook, or Direct
+   * Detect traffic source in order:
+   * 1. URL query param (?source= or ?utm_source=, case-insensitive)
+   * 2. document.referrer
+   * 3. In-app browser User-Agent
+   * 4. Fallback to "Direct"
    */
-  function detectSource() {
+  function detectTrafficSource() {
     const params = new URLSearchParams(window.location.search);
-    const rawSource = (params.get("source") || params.get("utm_source") || "").trim().toLowerCase();
+    let rawParam = "";
+    for (const [key, value] of params.entries()) {
+      const lowerKey = key.toLowerCase();
+      if ((lowerKey === "source" || lowerKey === "utm_source") && value.trim()) {
+        rawParam = value.trim();
+        break;
+      }
+    }
 
     const sourceMap = {
       youtube: "YouTube",
@@ -44,7 +54,64 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwkfH57nSM8ZB
       fb: "Facebook",
     };
 
-    return sourceMap[rawSource] || "Direct";
+    if (rawParam) {
+      return sourceMap[rawParam.toLowerCase()] || rawParam;
+    }
+
+    const referrer = (document.referrer || "").toLowerCase();
+    if (referrer.includes("instagram.com") || referrer.includes("l.instagram.com")) {
+      return "Instagram";
+    }
+    if (referrer.includes("youtube.com") || referrer.includes("youtu.be")) {
+      return "YouTube";
+    }
+    if (referrer.includes("linkedin.com") || referrer.includes("lnkd.in")) {
+      return "LinkedIn";
+    }
+    if (
+      referrer.includes("facebook.com") ||
+      referrer.includes("fb.com") ||
+      referrer.includes("l.facebook.com") ||
+      referrer.includes("m.facebook.com")
+    ) {
+      return "Facebook";
+    }
+
+    const ua = navigator.userAgent || "";
+    if (ua.includes("Instagram")) {
+      return "Instagram";
+    }
+    if (ua.includes("FBAN") || ua.includes("FBAV")) {
+      return "Facebook";
+    }
+    if (ua.includes("LinkedInApp")) {
+      return "LinkedIn";
+    }
+
+    return "Direct";
+  }
+
+  /**
+   * Build Page URL for Google Sheets:
+   * - If ?source= or ?utm_source= is present, use window.location.href as-is.
+   * - Otherwise, use document.referrer if available, or append ?detected_source=<source>.
+   */
+  function buildTrackedPageUrl(detectedSource) {
+    const params = new URLSearchParams(window.location.search);
+    for (const key of params.keys()) {
+      const lowerKey = key.toLowerCase();
+      if (lowerKey === "source" || lowerKey === "utm_source") {
+        return window.location.href;
+      }
+    }
+
+    if (document.referrer) {
+      return document.referrer;
+    }
+
+    const url = new URL(window.location.href);
+    url.searchParams.set("detected_source", detectedSource.toLowerCase());
+    return url.toString();
   }
 
   /**
@@ -65,9 +132,24 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwkfH57nSM8ZB
     return `${istTime} IST (${now.toISOString()})`;
   }
 
+  // Detect and persist source & page_url in sessionStorage across refreshes
+  let trackedSource = sessionStorage.getItem("rgc_tracked_source");
+  let trackedPageUrl = sessionStorage.getItem("rgc_tracked_page_url");
+
+  const currentSource = detectTrafficSource();
+  if (!trackedSource || (trackedSource === "Direct" && currentSource !== "Direct")) {
+    trackedSource = currentSource;
+    trackedPageUrl = buildTrackedPageUrl(currentSource);
+    sessionStorage.setItem("rgc_tracked_source", trackedSource);
+    sessionStorage.setItem("rgc_tracked_page_url", trackedPageUrl);
+  } else if (!trackedPageUrl) {
+    trackedPageUrl = buildTrackedPageUrl(trackedSource);
+    sessionStorage.setItem("rgc_tracked_page_url", trackedPageUrl);
+  }
+
   // Populate hidden tracking fields on load
-  sourceInput.value = detectSource();
-  pageUrlInput.value = window.location.href;
+  sourceInput.value = trackedSource;
+  pageUrlInput.value = trackedPageUrl;
   timestampInput.value = getFormattedTimestamp();
 
   function setError(input, errorEl, message) {
