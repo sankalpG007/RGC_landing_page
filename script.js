@@ -265,6 +265,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw3pB_z4yhbPX
       page_url: pageUrlInput.value,
     };
 
+    console.log("Submitting to:", GOOGLE_SCRIPT_URL);
     console.log("Submitting lead payload:", payloadObj);
 
     const payload = new URLSearchParams(payloadObj);
