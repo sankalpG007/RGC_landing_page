@@ -1,4 +1,4 @@
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwkfH57nSM8ZBuCDCQKB8cv1z32GVS0hgnzhYHKrqDflHEVviRd1ZsyBjqmdESG9bqaEA/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw3pB_z4yhbPXCn8i6Vj4OoKsyr-8uX-9zm7L3dpM8YDv-h8K7N9Nbk_y5ifgkRvAFwxA/exec";
 
 (function () {
   const form = document.getElementById("leadForm");
@@ -255,6 +255,8 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwkfH57nSM8ZB
     timestampInput.value = getFormattedTimestamp();
 
     const payloadObj = {
+      form_type: "landing_page",
+      target_tab: "RGC system lead",
       timestamp: timestampInput.value,
       name: nameInput.value.trim(),
       contact_no: contactInput.value.trim(),
