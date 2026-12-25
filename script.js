@@ -207,7 +207,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwkfH57nSM8ZB
       formError.hidden = false;
       submitBtn.disabled = false;
       submitBtn.classList.remove("loading");
-      btnText.textContent = "Claim Your Access";
+      btnText.textContent = "Book Now";
     }
   });
 })();
